@@ -1,97 +1,350 @@
-<section class="container py-4">
-    <div class="row justify-content-center">
-        <div class="col-lg-10 text-center">
-            <h1 class="fw-bold" style="color:#0E5C63;">Bilingual Enterprise-Style Reports for Odoo Mates Accounting</h1>
-            <h3 class="fw-bold" style="color:#0E5C63;" dir="rtl">تقارير محاسبية ثنائية اللغة بمظهر احترافي</h3>
-            <p class="lead text-muted mt-3">
-                Arabic and English, audit-ready financial statements for the free Odoo Mates accounting suite on
-                Odoo 20 Community: PDF statements and ledgers, on-screen reports and Excel, with the right-to-left
-                problems of Arabic fixed.
-            </p>
-            <p>
-                <span class="badge text-bg-light border">Odoo 20 Community</span>
-                <span class="badge text-bg-light border">Odoo Mates Accounting</span>
-                <span class="badge text-bg-light border">Arabic / English</span>
-                <span class="badge text-bg-light border">LGPL-3 · Free</span>
-            </p>
+<!-- Odoo Apps Store page: Bootstrap 5 classes and inline styles only (no <style>, no scripts) -->
+
+<!-- ================================================================ HERO -->
+<section class="py-5 px-3 rounded-4 text-center text-white mb-5" style="background: linear-gradient(135deg, #0E5C63 0%, #12757E 60%, #0B4A50 100%);">
+    <img src="icon.png" alt="" style="width: 76px; height: 76px;" class="mb-3"/>
+    <h1 class="fw-bold mb-1" style="font-size: 2.3rem;">Bilingual Enterprise-Style Reports</h1>
+    <p class="mb-2" style="font-size: 1.25rem; opacity: .9;">for Odoo Mates Accounting · Odoo 20 Community</p>
+    <p dir="rtl" lang="ar" class="mb-4" style="font-size: 1.4rem; color: #F3DE95;">تقارير محاسبية ثنائية اللغة بمظهر احترافي</p>
+    <p class="mx-auto mb-4" style="max-width: 760px; font-size: 1.08rem; opacity: .95;">
+        Arabic and English, audit-ready financial statements for the free Odoo Mates accounting suite:
+        PDF statements and ledgers, on-screen reports and Excel, with the right-to-left problems of Arabic fixed.
+    </p>
+    <div class="d-flex flex-wrap justify-content-center gap-2">
+        <span class="badge rounded-pill px-3 py-2" style="background:#D4AF37; color:#1f2933; font-size:.9rem;">Free · LGPL-3</span>
+        <span class="badge rounded-pill px-3 py-2 bg-light text-dark" style="font-size:.9rem;">Odoo 20 Community</span>
+        <span class="badge rounded-pill px-3 py-2 bg-light text-dark" style="font-size:.9rem;">Arabic / English</span>
+        <span class="badge rounded-pill px-3 py-2 bg-light text-dark" style="font-size:.9rem;">IFRS / SOCPA</span>
+        <span class="badge rounded-pill px-3 py-2 bg-light text-dark" style="font-size:.9rem;">Hijri dates</span>
+    </div>
+</section>
+
+<!-- ================================================================ KEY NUMBERS -->
+<section class="container mb-5">
+    <div class="row g-3 text-center">
+        <div class="col-6 col-md-3">
+            <div class="border rounded-4 p-3 h-100 shadow-sm">
+                <div class="fw-bold" style="font-size: 2rem; color:#0E5C63;">11</div>
+                <div class="text-muted small">PDF reports restyled</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="border rounded-4 p-3 h-100 shadow-sm">
+                <div class="fw-bold" style="font-size: 2rem; color:#0E5C63;">3</div>
+                <div class="text-muted small">outputs: PDF, screen, Excel</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="border rounded-4 p-3 h-100 shadow-sm">
+                <div class="fw-bold" style="font-size: 2rem; color:#0E5C63;">2</div>
+                <div class="text-muted small">calendars: Gregorian and Umm al-Qura</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="border rounded-4 p-3 h-100 shadow-sm">
+                <div class="fw-bold" style="font-size: 2rem; color:#0E5C63;">0</div>
+                <div class="text-muted small">changes to Odoo Mates code</div>
+            </div>
         </div>
     </div>
 </section>
 
-<section class="container py-3">
-    <img src="1_pdf_profit_loss_before_after.png" class="img-fluid rounded border shadow-sm" alt="Profit and Loss, before and after"/>
-</section>
+<!-- ================================================================ BEFORE / AFTER -->
+<section class="container mb-5">
+    <div class="text-center mb-4">
+        <h2 class="fw-bold mb-0" style="color:#0E5C63;">Before and after</h2>
+        <div dir="rtl" lang="ar" class="text-muted" style="font-size:1.15rem;">قبل وبعد</div>
+    </div>
 
-<section class="container py-4">
-    <div class="row g-4">
-        <div class="col-md-4">
-            <h4 class="fw-bold" style="color:#0E5C63;">Bilingual letterhead</h4>
-            <p>English on the left, the logo in the middle, Arabic on the right, with the VAT and Commercial
-                Registration numbers. Titles, column headers and an Arabic description column on every report.</p>
+    <div class="card border-0 shadow-sm rounded-4 mb-4">
+        <img src="pdf_profit_loss.png" class="card-img-top rounded-top-4" alt="Profit and Loss before and after"/>
+        <div class="card-body">
+            <h5 class="fw-bold mb-1" style="color:#0E5C63;">Statement of Profit or Loss</h5>
+            <p class="text-muted mb-0">Bilingual letterhead, IFRS title, code and Arabic description columns, variance and %,
+                negatives in parentheses, net profit line and signature block.</p>
         </div>
-        <div class="col-md-4">
-            <h4 class="fw-bold" style="color:#0E5C63;">Audit-ready statements</h4>
-            <p>IFRS / SOCPA titles, account codes, negatives in parentheses, variance and % on comparisons,
-                the net profit line, optional zero-line hiding and a Prepared / Reviewed / Approved block.</p>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+                <img src="pdf_arabic_rtl.png" class="card-img-top rounded-top-4" alt="Arabic report before and after"/>
+                <div class="card-body">
+                    <h5 class="fw-bold mb-1" style="color:#0E5C63;">Reports printed in Arabic</h5>
+                    <p class="text-muted mb-0">Amounts read 1,250.00 SR again, the minus sign stays in front, missing Arabic
+                        headers are translated and the letterhead is in Arabic.</p>
+                </div>
+            </div>
         </div>
-        <div class="col-md-4">
-            <h4 class="fw-bold" style="color:#0E5C63;">Gregorian and Hijri</h4>
-            <p>Periods in both calendars, from the official Umm al-Qura table (1924–2077). The data always
-                stays Gregorian: the Hijri dates are printed only.</p>
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+                <img src="pdf_balance_sheet.png" class="card-img-top rounded-top-4" alt="Balance Sheet before and after"/>
+                <div class="card-body">
+                    <h5 class="fw-bold mb-1" style="color:#0E5C63;">Statement of Financial Position</h5>
+                    <p class="text-muted mb-0">Comparison with the previous year, variance in amount and percent, clear
+                        section subtotals.</p>
+                </div>
+            </div>
         </div>
-        <div class="col-md-4">
-            <h4 class="fw-bold" style="color:#0E5C63;">Arabic done right</h4>
-            <p>Amounts and minus signs that stay in place in right-to-left pages, digits isolated in Arabic
-                text, no letter-spacing on Arabic, Western digits in dates, and an Arabic-only layout.</p>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4 mb-4">
+        <img src="screen_desktop.png" class="card-img-top rounded-top-4" alt="On-screen report before and after"/>
+        <div class="card-body">
+            <h5 class="fw-bold mb-1" style="color:#0E5C63;">On-screen reports</h5>
+            <p class="text-muted mb-0">A compact filter bar on one row, like the Enterprise reports. In Arabic, amounts
+                keep their order and dates use Western digits.</p>
         </div>
-        <div class="col-md-4">
-            <h4 class="fw-bold" style="color:#0E5C63;">On screen and on phones</h4>
-            <p>A compact, Enterprise-style filter bar on one row, figures that stay readable on tablets and
-                phones, and theme colours only, so a dark theme follows.</p>
+    </div>
+
+    <div class="row g-4 align-items-start">
+        <div class="col-lg-5">
+            <div class="card border-0 shadow-sm rounded-4">
+                <img src="screen_mobile.png" class="card-img-top rounded-top-4" alt="Phone before and after"/>
+                <div class="card-body">
+                    <h5 class="fw-bold mb-1" style="color:#0E5C63;">On phones</h5>
+                    <p class="text-muted mb-0">The amounts were cut off; now the names wrap and every figure is on screen.</p>
+                </div>
+            </div>
         </div>
-        <div class="col-md-4">
-            <h4 class="fw-bold" style="color:#0E5C63;">Excel that works</h4>
-            <p>An English sheet and a right-to-left Arabic sheet, branded header, parentheses number format,
-                and the section and total rows as SUM formulas of their lines.</p>
+        <div class="col-lg-7">
+            <div class="card border-0 shadow-sm rounded-4">
+                <img src="excel_bilingual.png" class="card-img-top rounded-top-4" alt="Bilingual Excel export"/>
+                <div class="card-body">
+                    <h5 class="fw-bold mb-1" style="color:#0E5C63;">Excel in two languages</h5>
+                    <p class="text-muted mb-0">An English sheet and a right-to-left Arabic sheet, branded header, negatives in
+                        parentheses, and section and total rows as live SUM formulas.</p>
+                </div>
+            </div>
+            <div class="card border-0 shadow-sm rounded-4 mt-4">
+                <div class="card-body">
+                    <h5 class="fw-bold mb-1" style="color:#0E5C63;">Every page signed off</h5>
+                    <p class="text-muted mb-3">A footer on every page: printed by and at, VAT and CR, the filters used and page X of Y.</p>
+                    <img src="pdf_footer.png" class="img-fluid rounded-3 border" alt="Report footer"/>
+                </div>
+            </div>
         </div>
     </div>
 </section>
 
-<section class="container py-3">
-    <h3 class="fw-bold text-center" style="color:#0E5C63;">Reports printed in Arabic</h3>
-    <img src="2_pdf_arabic_rtl_before_after.png" class="img-fluid rounded border shadow-sm mt-3" alt="Arabic reports before and after"/>
+<!-- ================================================================ FEATURES -->
+<section class="py-5 mb-5 rounded-4" style="background:#F4F7F7;">
+    <div class="container">
+        <div class="text-center mb-4">
+            <h2 class="fw-bold mb-0" style="color:#0E5C63;">Features</h2>
+            <div dir="rtl" lang="ar" class="text-muted" style="font-size:1.15rem;">المزايا</div>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="bg-white border-0 rounded-4 p-4 h-100 shadow-sm" style="border-top: 4px solid #0E5C63 !important;">
+                    <h5 class="fw-bold mb-0" style="color:#0E5C63;">Bilingual letterhead</h5>
+                    <div dir="rtl" lang="ar" class="small mb-2" style="color:#B8962E;">ترويسة ثنائية اللغة</div>
+                    <ul class="text-muted small ps-3 mb-0">
+                        <li>English left, logo centred, Arabic right</li>
+                        <li>VAT and Commercial Registration numbers</li>
+                        <li>Company colours from Document Layout</li>
+                        <li>Embedded Tajawal font</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="bg-white border-0 rounded-4 p-4 h-100 shadow-sm" style="border-top: 4px solid #0E5C63 !important;">
+                    <h5 class="fw-bold mb-0" style="color:#0E5C63;">Audit-ready statements</h5>
+                    <div dir="rtl" lang="ar" class="small mb-2" style="color:#B8962E;">قوائم جاهزة للمراجعة</div>
+                    <ul class="text-muted small ps-3 mb-0">
+                        <li>IFRS / SOCPA statement titles</li>
+                        <li>Account code and Arabic description columns</li>
+                        <li>Negatives in parentheses, variance and %</li>
+                        <li>Net profit line, optional zero-line hiding</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="bg-white border-0 rounded-4 p-4 h-100 shadow-sm" style="border-top: 4px solid #0E5C63 !important;">
+                    <h5 class="fw-bold mb-0" style="color:#0E5C63;">Gregorian and Hijri</h5>
+                    <div dir="rtl" lang="ar" class="small mb-2" style="color:#B8962E;">الميلادي والهجري</div>
+                    <ul class="text-muted small ps-3 mb-0">
+                        <li>Official Umm al-Qura calendar (1924–2077)</li>
+                        <li>Periods printed in both calendars</li>
+                        <li>Display only: data stays Gregorian</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="bg-white border-0 rounded-4 p-4 h-100 shadow-sm" style="border-top: 4px solid #D4AF37 !important;">
+                    <h5 class="fw-bold mb-0" style="color:#0E5C63;">Arabic done right</h5>
+                    <div dir="rtl" lang="ar" class="small mb-2" style="color:#B8962E;">دعم كامل للعربية</div>
+                    <ul class="text-muted small ps-3 mb-0">
+                        <li>Amounts and minus signs stay in place</li>
+                        <li>No clipped Arabic lines in the PDF</li>
+                        <li>Arabic letters always joined</li>
+                        <li>Arabic-only layout when you need it</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="bg-white border-0 rounded-4 p-4 h-100 shadow-sm" style="border-top: 4px solid #D4AF37 !important;">
+                    <h5 class="fw-bold mb-0" style="color:#0E5C63;">Sign-off and footer</h5>
+                    <div dir="rtl" lang="ar" class="small mb-2" style="color:#B8962E;">التوقيعات والتذييل</div>
+                    <ul class="text-muted small ps-3 mb-0">
+                        <li>Prepared / Reviewed / Approved block</li>
+                        <li>Page X of Y on every page</li>
+                        <li>Printed by and at, with the Hijri date</li>
+                        <li>The filters the report was run with</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="bg-white border-0 rounded-4 p-4 h-100 shadow-sm" style="border-top: 4px solid #D4AF37 !important;">
+                    <h5 class="fw-bold mb-0" style="color:#0E5C63;">Screen and Excel</h5>
+                    <div dir="rtl" lang="ar" class="small mb-2" style="color:#B8962E;">الشاشة وإكسل</div>
+                    <ul class="text-muted small ps-3 mb-0">
+                        <li>Compact filter bar, tablet and phone layout</li>
+                        <li>Theme colours only: follows dark themes</li>
+                        <li>English and Arabic Excel sheets</li>
+                        <li>Totals as SUM formulas</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
 </section>
 
-<section class="container py-3">
+<!-- ================================================================ COMPATIBILITY -->
+<section class="container mb-5">
+    <div class="text-center mb-4">
+        <h2 class="fw-bold mb-0" style="color:#0E5C63;">Compatibility</h2>
+        <div dir="rtl" lang="ar" class="text-muted" style="font-size:1.15rem;">التوافق</div>
+    </div>
+    <div class="table-responsive shadow-sm rounded-4">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr style="background:#0E5C63; color:#fff;">
+                    <th class="py-3 ps-4" style="background:#0E5C63; color:#fff;">Odoo Mates report</th>
+                    <th class="text-center" style="background:#0E5C63; color:#fff;">Bilingual PDF</th>
+                    <th class="text-center" style="background:#0E5C63; color:#fff;">Arabic PDF</th>
+                    <th class="text-center" style="background:#0E5C63; color:#fff;">Excel</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td class="ps-4">Balance Sheet / Statement of Financial Position</td><td class="text-center text-success fw-bold">✓</td><td class="text-center text-success fw-bold">✓</td><td class="text-center text-success fw-bold">✓</td></tr>
+                <tr><td class="ps-4">Profit and Loss / Statement of Profit or Loss</td><td class="text-center text-success fw-bold">✓</td><td class="text-center text-success fw-bold">✓</td><td class="text-center text-success fw-bold">✓</td></tr>
+                <tr><td class="ps-4">Cash Flow Statement</td><td class="text-center text-success fw-bold">✓</td><td class="text-center text-success fw-bold">✓</td><td class="text-center text-success fw-bold">✓</td></tr>
+                <tr><td class="ps-4">Trial Balance</td><td class="text-center text-success fw-bold">✓</td><td class="text-center text-success fw-bold">✓</td><td class="text-center text-success fw-bold">✓</td></tr>
+                <tr><td class="ps-4">General Ledger · Partner Ledger</td><td class="text-center text-success fw-bold">✓</td><td class="text-center text-success fw-bold">✓</td><td class="text-center text-success fw-bold">✓</td></tr>
+                <tr><td class="ps-4">Aged Receivable / Payable</td><td class="text-center text-success fw-bold">✓</td><td class="text-center text-success fw-bold">✓</td><td class="text-center text-success fw-bold">✓</td></tr>
+                <tr><td class="ps-4">Tax Report · Tax Report by Grid</td><td class="text-center text-success fw-bold">✓</td><td class="text-center text-success fw-bold">✓</td><td class="text-center text-success fw-bold">✓</td></tr>
+                <tr><td class="ps-4">Journals Audit</td><td class="text-center text-success fw-bold">✓</td><td class="text-center text-success fw-bold">✓</td><td class="text-center text-success fw-bold">✓</td></tr>
+                <tr><td class="ps-4">Annual Report (cover, contents, key figures)</td><td class="text-center text-success fw-bold">✓</td><td class="text-center text-success fw-bold">✓</td><td class="text-center text-muted">—</td></tr>
+                <tr><td class="ps-4">Dynamic on-screen reports</td><td class="text-center text-muted">—</td><td class="text-center text-success fw-bold">✓ RTL fixes</td><td class="text-center text-success fw-bold">✓ two sheets</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="row g-3 mt-3 small">
+        <div class="col-md-4"><div class="border rounded-3 p-3 h-100"><b>Odoo</b> 20.0 Community<br/><span class="text-muted">Enterprise has its own accounting reports; this module is for Odoo Mates on Community.</span></div></div>
+        <div class="col-md-4"><div class="border rounded-3 p-3 h-100"><b>Requires</b> Odoo Mates <code>accounting_pdf_reports</code> and <code>om_report_engine</code> (free, branch 20.0)</div></div>
+        <div class="col-md-4"><div class="border rounded-3 p-3 h-100"><b>PDF engines</b> wkhtmltopdf (patched Qt, as recommended by Odoo). Paper Muncher not yet tested.</div></div>
+    </div>
+</section>
+
+<!-- ================================================================ SETUP -->
+<section class="container mb-5">
+    <div class="text-center mb-4">
+        <h2 class="fw-bold mb-0" style="color:#0E5C63;">Setup in four steps</h2>
+        <div dir="rtl" lang="ar" class="text-muted" style="font-size:1.15rem;">الإعداد في أربع خطوات</div>
+    </div>
     <div class="row g-4 align-items-center">
-        <div class="col-md-6">
-            <img src="4_screen_mobile_before_after.png" class="img-fluid rounded border shadow-sm" alt="Phone before and after"/>
+        <div class="col-lg-6">
+            <div class="d-flex gap-3 mb-3">
+                <div class="rounded-circle text-white fw-bold d-flex align-items-center justify-content-center flex-shrink-0" style="width:38px;height:38px;background:#0E5C63;">1</div>
+                <div><b>Install</b> the Odoo Mates accounting app (<code>om_account_accountant</code>), then this module.</div>
+            </div>
+            <div class="d-flex gap-3 mb-3">
+                <div class="rounded-circle text-white fw-bold d-flex align-items-center justify-content-center flex-shrink-0" style="width:38px;height:38px;background:#0E5C63;">2</div>
+                <div><b>Activate Arabic</b> in <i>Settings › Languages</i>, so the Arabic names of your accounts and the report terms are available.</div>
+            </div>
+            <div class="d-flex gap-3 mb-3">
+                <div class="rounded-circle text-white fw-bold d-flex align-items-center justify-content-center flex-shrink-0" style="width:38px;height:38px;background:#0E5C63;">3</div>
+                <div><b>Fill in</b> <i>Accounting › Configuration › Settings › Accounting Reports Layout</i>: Arabic name and address, CR number, negative amounts, Hijri dates, IFRS titles, signatories.</div>
+            </div>
+            <div class="d-flex gap-3">
+                <div class="rounded-circle text-white fw-bold d-flex align-items-center justify-content-center flex-shrink-0" style="width:38px;height:38px;background:#D4AF37;color:#1f2933 !important;">4</div>
+                <div><b>Brand</b> your reports in <i>Settings › Document Layout</i>: logo, primary and secondary colours.</div>
+            </div>
         </div>
-        <div class="col-md-6">
-            <h3 class="fw-bold" style="color:#0E5C63;">Every page, every engine</h3>
-            <p>A footer on every page: printed by and at (with the Hijri date), VAT and CR, the filters of the
-                report and page X of Y.</p>
-            <img src="6_pdf_footer.png" class="img-fluid rounded border" alt="Footer"/>
-            <p class="mt-3">Built with the Bootstrap grid and tables, without css variables or flexbox, so
-                wkhtmltopdf and Paper Muncher print it the same.</p>
+        <div class="col-lg-6">
+            <img src="settings.png" class="img-fluid rounded-4 border shadow-sm" alt="Settings"/>
         </div>
+    </div>
+    <div class="alert mt-4 mb-0 rounded-4 border-0" style="background:#FBF5E1;">
+        <b>Server requirements.</b>
+        Arabic interfaces need <code>rtlcss</code> on the server (<code>npm install -g rtlcss</code>), as for any Odoo
+        right-to-left language; without it the whole Odoo interface stays left to right.
+        Page numbers and multi-document PDFs need the patched-Qt build of wkhtmltopdf recommended by Odoo.
     </div>
 </section>
 
-<section class="container py-4">
-    <h3 class="fw-bold" style="color:#0E5C63;">Setup</h3>
-    <ol>
-        <li>Install the Odoo Mates accounting app (<code>om_account_accountant</code>) and this module.</li>
-        <li>Activate Arabic in <em>Settings › Languages</em> for the Arabic texts.</li>
-        <li>In <em>Accounting › Configuration › Settings › Accounting Reports Layout</em>: Arabic company name and
-            address, CR number, negative amounts, Hijri dates, IFRS titles and the names of the signatories.</li>
-        <li>Your logo and colours come from <em>Settings › Document Layout</em>.</li>
-    </ol>
-    <p class="text-muted">The reports use the Tajawal font (SIL Open Font License, included).
-        For Arabic interfaces, the server needs <code>rtlcss</code> (<code>npm install -g rtlcss</code>), as for any
-        Odoo right-to-left language.</p>
+<!-- ================================================================ FAQ -->
+<section class="container mb-5">
+    <div class="text-center mb-4">
+        <h2 class="fw-bold mb-0" style="color:#0E5C63;">Questions</h2>
+        <div dir="rtl" lang="ar" class="text-muted" style="font-size:1.15rem;">الأسئلة الشائعة</div>
+    </div>
+    <div class="row g-3">
+        <div class="col-md-6"><div class="border rounded-4 p-4 h-100">
+            <h6 class="fw-bold" style="color:#0E5C63;">Does it change my accounting data?</h6>
+            <p class="text-muted small mb-0">No. It only changes how the reports look. Amounts, entries and Odoo Mates code are untouched, and uninstalling brings the original reports back.</p>
+        </div></div>
+        <div class="col-md-6"><div class="border rounded-4 p-4 h-100">
+            <h6 class="fw-bold" style="color:#0E5C63;">Where do the Arabic account names come from?</h6>
+            <p class="text-muted small mb-0">From the Arabic translations of your chart of accounts (the Saudi chart ships them), Odoo Mates' own translations and an accounting glossary in the module.</p>
+        </div></div>
+        <div class="col-md-6"><div class="border rounded-4 p-4 h-100">
+            <h6 class="fw-bold" style="color:#0E5C63;">Can I print only in Arabic?</h6>
+            <p class="text-muted small mb-0">Yes. Switch off <i>Bilingual Reports</i> and print in Arabic: the whole report, letterhead and signatures included, is right to left.</p>
+        </div></div>
+        <div class="col-md-6"><div class="border rounded-4 p-4 h-100">
+            <h6 class="fw-bold" style="color:#0E5C63;">Are the Hijri dates official?</h6>
+            <p class="text-muted small mb-0">They follow the Umm al-Qura calendar, the official calendar of Saudi Arabia, checked day by day from 1924 to 2077. They are printed only; the data stays Gregorian.</p>
+        </div></div>
+        <div class="col-md-6"><div class="border rounded-4 p-4 h-100">
+            <h6 class="fw-bold" style="color:#0E5C63;">Will Odoo Mates updates break it?</h6>
+            <p class="text-muted small mb-0">The module restyles the reports as they are printed instead of copying their templates, so the reports keep following Odoo Mates updates. Tests are included.</p>
+        </div></div>
+        <div class="col-md-6"><div class="border rounded-4 p-4 h-100">
+            <h6 class="fw-bold" style="color:#0E5C63;">Does it support ZATCA e-invoicing?</h6>
+            <p class="text-muted small mb-0">No, it covers accounting reports. ZATCA Phase 2 invoicing is a separate subject; see the services below.</p>
+        </div></div>
+    </div>
 </section>
 
-<section class="container py-3 text-center text-muted">
-    <p>By Abdelrahman Ashraf · Odoo technical-functional consultant · LGPL-3</p>
+<!-- ================================================================ CONTACT / SERVICES -->
+<section class="py-5 px-3 rounded-4 text-white text-center" style="background: linear-gradient(135deg, #0B4A50 0%, #0E5C63 100%);">
+    <h2 class="fw-bold mb-0">Need more?</h2>
+    <div dir="rtl" lang="ar" class="mb-3" style="font-size:1.15rem; color:#F3DE95;">تحتاج إلى المزيد؟</div>
+    <p class="mx-auto mb-4" style="max-width: 720px; opacity:.95;">
+        Custom bilingual invoices and statements, ZATCA Phase 2 e-invoicing, Saudi payroll and Arabic localization
+        for Odoo, by an independent Odoo technical-functional consultant.
+    </p>
+    <div class="row g-3 justify-content-center mx-auto" style="max-width: 900px;">
+        <div class="col-md-4">
+            <a href="mailto:abdelrahman.ashraf.engineer@gmail.com" class="d-block rounded-4 p-3 h-100 text-decoration-none" style="background: rgba(255,255,255,.12); color:#fff;">
+                <div class="fw-bold">Support</div>
+                <div class="small text-break" style="opacity:.9; font-size:.8rem;">abdelrahman.ashraf.engineer@gmail.com</div>
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a href="https://edu-abdelrahman-ashraf.odoo.com" target="_blank" class="d-block rounded-4 p-3 h-100 text-decoration-none" style="background: rgba(255,255,255,.12); color:#fff;">
+                <div class="fw-bold">Consulting</div>
+                <div class="small" style="opacity:.9;">edu-abdelrahman-ashraf.odoo.com</div>
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a href="https://github.com/AbdoAshrafEngineer/account_reports_bilingual_ux" target="_blank" class="d-block rounded-4 p-3 h-100 text-decoration-none" style="background: rgba(255,255,255,.12); color:#fff;">
+                <div class="fw-bold">Source code</div>
+                <div class="small" style="opacity:.9;">GitHub · issues and pull requests</div>
+            </a>
+        </div>
+    </div>
+    <p class="small mt-4 mb-0" style="opacity:.75;">Abdelrahman Ashraf · LGPL-3 · Tajawal font under the SIL Open Font License · Umm al-Qura data from hijridate (MIT)</p>
 </section>

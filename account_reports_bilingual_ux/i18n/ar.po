@@ -11,6 +11,7 @@ msgstr ""
 #. module: account_reports_bilingual_ux
 #: model:ir.model.fields,field_description:account_reports_bilingual_ux.field_res_company__rux_bilingual
 #: model:ir.model.fields,field_description:account_reports_bilingual_ux.field_res_config_settings__rux_bilingual
+#: model_terms:ir.ui.view,arch_db:account_reports_bilingual_ux.res_config_settings_view_form
 msgid "Bilingual Reports"
 msgstr "تقارير ثنائية اللغة"
 
@@ -35,6 +36,7 @@ msgstr "السجل التجاري"
 #. module: account_reports_bilingual_ux
 #: model:ir.model.fields,field_description:account_reports_bilingual_ux.field_res_company__rux_negative_style
 #: model:ir.model.fields,field_description:account_reports_bilingual_ux.field_res_config_settings__rux_negative_style
+#: model_terms:ir.ui.view,arch_db:account_reports_bilingual_ux.res_config_settings_view_form
 msgid "Negative Amounts"
 msgstr "المبالغ السالبة"
 
@@ -47,12 +49,14 @@ msgstr "إظهار التاريخ الهجري"
 #. module: account_reports_bilingual_ux
 #: model:ir.model.fields,field_description:account_reports_bilingual_ux.field_res_company__rux_ifrs_labels
 #: model:ir.model.fields,field_description:account_reports_bilingual_ux.field_res_config_settings__rux_ifrs_labels
+#: model_terms:ir.ui.view,arch_db:account_reports_bilingual_ux.res_config_settings_view_form
 msgid "IFRS Statement Titles"
 msgstr "عناوين القوائم وفق المعايير الدولية"
 
 #. module: account_reports_bilingual_ux
 #: model:ir.model.fields,field_description:account_reports_bilingual_ux.field_res_company__rux_signatures
 #: model:ir.model.fields,field_description:account_reports_bilingual_ux.field_res_config_settings__rux_signatures
+#: model_terms:ir.ui.view,arch_db:account_reports_bilingual_ux.res_config_settings_view_form
 msgid "Signature Block"
 msgstr "خانة التوقيعات"
 
@@ -83,3 +87,59 @@ msgstr "إخفاء الأسطر الصفرية"
 #: model_terms:ir.ui.view,arch_db:account_reports_bilingual_ux.res_config_settings_view_form
 msgid "Accounting Reports Layout"
 msgstr "تنسيق التقارير المحاسبية"
+
+#. module: account_reports_bilingual_ux
+#: model_terms:ir.ui.view,arch_db:account_reports_bilingual_ux.res_config_settings_view_form
+msgid "English and Arabic letterhead, titles, headers and descriptions"
+msgstr "ترويسة وعناوين ورؤوس أعمدة وبيانات بالعربية والإنجليزية"
+
+#. module: account_reports_bilingual_ux
+#: model_terms:ir.ui.view,arch_db:account_reports_bilingual_ux.res_config_settings_view_form
+msgid "Commercial Registration"
+msgstr "السجل التجاري"
+
+#. module: account_reports_bilingual_ux
+#: model_terms:ir.ui.view,arch_db:account_reports_bilingual_ux.res_config_settings_view_form
+msgid "Printed with the VAT number on the letterhead and the footer"
+msgstr "يُطبع مع الرقم الضريبي في الترويسة والتذييل"
+
+#. module: account_reports_bilingual_ux
+#: model_terms:ir.ui.view,arch_db:account_reports_bilingual_ux.res_config_settings_view_form
+msgid "How the reports show a negative amount"
+msgstr "طريقة عرض المبالغ السالبة في التقارير"
+
+#. module: account_reports_bilingual_ux
+#: model_terms:ir.ui.view,arch_db:account_reports_bilingual_ux.res_config_settings_view_form
+msgid "Hijri Dates"
+msgstr "التاريخ الهجري"
+
+#. module: account_reports_bilingual_ux
+#: model_terms:ir.ui.view,arch_db:account_reports_bilingual_ux.res_config_settings_view_form
+msgid "Show the Umm al-Qura date beside the Gregorian date (display only)"
+msgstr "عرض تاريخ أم القرى بجانب التاريخ الميلادي (للعرض فقط)"
+
+#. module: account_reports_bilingual_ux
+#: model_terms:ir.ui.view,arch_db:account_reports_bilingual_ux.res_config_settings_view_form
+msgid "Statement of Financial Position, Statement of Profit or Loss, Statement of Cash Flows"
+msgstr "قائمة المركز المالي، قائمة الربح أو الخسارة، قائمة التدفقات النقدية"
+
+#. module: account_reports_bilingual_ux
+#: model_terms:ir.ui.view,arch_db:account_reports_bilingual_ux.res_config_settings_view_form
+msgid "Prepared by, Reviewed by and Approved by under the statements"
+msgstr "أعدّه وراجعه واعتمده أسفل القوائم المالية"
+
+#. module: account_reports_bilingual_ux
+#: model:ir.model.fields.selection,name:account_reports_bilingual_ux.selection__res_company__rux_negative_style__red
+msgid "-1,250.00 in red"
+msgstr "بالأحمر 1,250.00-"
+
+#. module: account_reports_bilingual_ux
+#: model:ir.model.fields,help:account_reports_bilingual_ux.field_res_company__rux_bilingual
+#: model:ir.model.fields,help:account_reports_bilingual_ux.field_res_config_settings__rux_bilingual
+msgid "Print the accounting reports in English and Arabic: bilingual letterhead, titles and column headers, and an Arabic description column."
+msgstr "طباعة التقارير المحاسبية بالإنجليزية والعربية: ترويسة وعناوين ورؤوس أعمدة ثنائية اللغة وعمود بيان بالعربية."
+
+#. module: account_reports_bilingual_ux
+#: model:ir.model.fields,help:account_reports_bilingual_ux.field_account_common_report__rux_hide_zero_lines
+msgid "Leave out the lines whose amounts are all zero."
+msgstr "استبعاد الأسطر التي تكون جميع مبالغها صفرًا."
