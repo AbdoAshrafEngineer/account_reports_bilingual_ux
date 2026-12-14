@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Every Odoo Mates accounting report gets the bilingual layout instead of web.internal_layout. -->
+    <template id="report_financial" inherit_id="accounting_pdf_reports.report_financial">
+        <xpath expr="//t[@t-call='web.internal_layout']" position="before">
+            <t t-set="rux_signature_block" t-value="True"/>
+        </xpath>
+        <xpath expr="//t[@t-call='web.internal_layout']" position="attributes">
+            <attribute name="t-call">account_reports_bilingual_ux.layout</attribute>
+        </xpath>
+    </template>
+
+    <template id="report_cash_flow" inherit_id="accounting_pdf_reports.report_cash_flow">
+        <xpath expr="//t[@t-call='web.internal_layout']" position="before">
+            <t t-set="rux_signature_block" t-value="True"/>
+        </xpath>
+        <xpath expr="//t[@t-call='web.internal_layout']" position="attributes">
+            <attribute name="t-call">account_reports_bilingual_ux.layout</attribute>
+        </xpath>
+    </template>
+
+    <template id="report_trialbalance" inherit_id="accounting_pdf_reports.report_trialbalance">
+        <xpath expr="//t[@t-call='web.internal_layout']" position="before">
+            <t t-set="rux_signature_block" t-value="True"/>
+        </xpath>
+        <xpath expr="//t[@t-call='web.internal_layout']" position="attributes">
+            <attribute name="t-call">account_reports_bilingual_ux.layout</attribute>
+        </xpath>
+    </template>
+
+    <template id="report_tax" inherit_id="accounting_pdf_reports.report_tax">
+        <xpath expr="//t[@t-call='web.internal_layout']" position="before">
+            <t t-set="rux_signature_block" t-value="True"/>
+        </xpath>
+        <xpath expr="//t[@t-call='web.internal_layout']" position="attributes">
+            <attribute name="t-call">account_reports_bilingual_ux.layout</attribute>
+        </xpath>
+    </template>
+
+    <template id="report_tax_grid" inherit_id="accounting_pdf_reports.report_tax_grid">
+        <xpath expr="//t[@t-call='web.internal_layout']" position="before">
+            <t t-set="rux_signature_block" t-value="True"/>
+        </xpath>
+        <xpath expr="//t[@t-call='web.internal_layout']" position="attributes">
+            <attribute name="t-call">account_reports_bilingual_ux.layout</attribute>
+        </xpath>
+    </template>
+
+    <template id="report_general_ledger" inherit_id="accounting_pdf_reports.report_general_ledger">
+        <xpath expr="//t[@t-call='web.internal_layout']" position="attributes">
+            <attribute name="t-call">account_reports_bilingual_ux.layout</attribute>
+        </xpath>
+    </template>
+
+    <template id="report_partnerledger" inherit_id="accounting_pdf_reports.report_partnerledger">
+        <xpath expr="//t[@t-call='web.internal_layout']" position="attributes">
+            <attribute name="t-call">account_reports_bilingual_ux.layout</attribute>
+        </xpath>
+    </template>
+
+    <template id="report_agedpartnerbalance" inherit_id="accounting_pdf_reports.report_agedpartnerbalance">
+        <xpath expr="//t[@t-call='web.internal_layout']" position="attributes">
+            <attribute name="t-call">account_reports_bilingual_ux.layout</attribute>
+        </xpath>
+    </template>
+
+    <template id="report_journal" inherit_id="accounting_pdf_reports.report_journal">
+        <xpath expr="//t[@t-call='web.internal_layout']" position="attributes">
+            <attribute name="t-call">account_reports_bilingual_ux.layout</attribute>
+        </xpath>
+    </template>
+
+    <template id="report_annual" inherit_id="accounting_pdf_reports.report_annual">
+        <xpath expr="//t[@t-call='web.internal_layout']" position="before">
+            <t t-set="rux_no_letterhead" t-value="True"/>
+        </xpath>
+        <xpath expr="//t[@t-call='web.internal_layout']" position="attributes">
+            <attribute name="t-call">account_reports_bilingual_ux.layout</attribute>
+        </xpath>
+    </template>
+    <!-- The cover of the annual report: the Arabic name under the English one -->
+    <template id="report_annual_cover" inherit_id="accounting_pdf_reports.report_annual">
+        <xpath expr="//div[hasclass('o_annual_cover')]//*[@t-out='res_company.name']" position="after">
+            <div t-if="res_company.rux_bilingual and res_company.rux_arabic_name" class="rux-cover-ar" dir="rtl" lang="ar"
+                 t-out="res_company.rux_arabic_name"/>
+        </xpath>
+    </template>
+
+    <!-- Financial statements: variance and % on comparisons, the net result line -->
+    <template id="report_financial_columns" inherit_id="accounting_pdf_reports.report_financial">
+        <xpath expr="//table[@t-if=&quot;data['enable_filter'] == 1 and not data['debit_credit']&quot;]/thead/tr" position="inside">
+            <th class="text-end">Variance</th>
+            <th class="text-end">%</th>
+        </xpath>
+        <xpath expr="//table[@t-if=&quot;data['enable_filter'] == 1 and not data['debit_credit']&quot;]/tbody/tr" position="inside">
+            <t t-set="rux_var" t-value="(a.get('balance') or 0.0) - (a.get('balance_cmp') or 0.0)"/>
+            <td class="text-end text-nowrap">
+                <span t-att-style="style" t-out="rux_var" t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"/>
+            </td>
+            <td class="text-end text-nowrap rux-pct">
+                <t t-if="a.get('balance_cmp')"><span t-att-style="style" t-out="'{:.1f} %'.format(rux_var / abs(a['balance_cmp']) * 100)"/></t>
+                <t t-else="">—</t>
+            </td>
+        </xpath>
+        <xpath expr="//table[@t-if=&quot;data['debit_credit'] == 1&quot;]/tbody" position="inside">
+            <t t-call="account_reports_bilingual_ux.net_result_row" rux_cols.f="dc"/>
+        </xpath>
+        <xpath expr="//table[@t-if=&quot;not data['enable_filter'] and not data['debit_credit']&quot;]/tbody" position="inside">
+            <t t-call="account_reports_bilingual_ux.net_result_row" rux_cols.f="balance"/>
+        </xpath>
+        <xpath expr="//table[@t-if=&quot;data['enable_filter'] == 1 and not data['debit_credit']&quot;]/tbody" position="inside">
+            <t t-call="account_reports_bilingual_ux.net_result_row" rux_cols.f="cmp"/>
+        </xpath>
+    </template>
+
+    <!-- The root line of a statement other than the balance sheet is its net result -->
+    <template id="net_result_row">
+        <t t-set="rux_root" t-value="[line for line in get_account_lines if line.get('level') == 0][:1]"/>
+        <tr t-if="rux_root and not data.get('is_balance_sheet')" class="o_om_total rux-net">
+            <t t-set="rux_root" t-value="rux_root[0]"/>
+            <t t-set="money" t-value="{'widget': 'monetary', 'display_currency': res_company.currency_id}"/>
+            <td><t t-out="'Net Profit' if (rux_root.get('balance') or 0.0) &gt;= 0 else 'Net Loss'"/></td>
+            <t t-if="rux_cols == 'dc'">
+                <td class="text-end text-nowrap"><span t-out="rux_root.get('debit')" t-options="money"/></td>
+                <td class="text-end text-nowrap"><span t-out="rux_root.get('credit')" t-options="money"/></td>
+            </t>
+            <td class="text-end text-nowrap"><span t-out="rux_root.get('balance')" t-options="money"/></td>
+            <t t-if="rux_cols == 'cmp'">
+                <t t-set="rux_var" t-value="(rux_root.get('balance') or 0.0) - (rux_root.get('balance_cmp') or 0.0)"/>
+                <td class="text-end text-nowrap"><span t-out="rux_root.get('balance_cmp')" t-options="money"/></td>
+                <td class="text-end text-nowrap"><span t-out="rux_var" t-options="money"/></td>
+                <td class="text-end text-nowrap rux-pct">
+                    <t t-if="rux_root.get('balance_cmp')" t-out="'{:.1f} %'.format(rux_var / abs(rux_root['balance_cmp']) * 100)"/>
+                    <t t-else="">—</t>
+                </td>
+            </t>
+        </tr>
+    </template>
+
+</odoo>

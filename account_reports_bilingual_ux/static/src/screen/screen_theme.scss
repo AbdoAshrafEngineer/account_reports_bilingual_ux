@@ -1,0 +1,120 @@
+// On-screen Odoo Mates dynamic reports: compact Enterprise-style filter bar, right-to-left fixes and
+// readable tables on tablets and phones. Bootstrap / Odoo theme variables only, so the light and the
+// dark themes both follow.
+
+.o_omr_report {
+    // ------------------------------------------------------------------ filter bar
+    // one row of small buttons, like the Enterprise reports; it scrolls sideways instead of
+    // wrapping onto a second row when the screen is too narrow
+    .o_omr_toolbar {
+        gap: 0.25rem;
+        padding: 0.5rem 0 0.25rem;
+    }
+
+    .o_omr_filters {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        gap: 0.3rem;
+        padding: 0.35rem 0.45rem;
+        border: 1px solid var(--border-color);
+        border-radius: 0.5rem;
+        box-shadow: none;
+        scrollbar-width: thin;
+
+        > * {
+            flex: 0 0 auto;
+        }
+    }
+
+    .o_omr_pill {
+        height: 1.85rem;
+        padding: 0 0.65rem;
+        border-radius: 0.375rem;
+        font-size: 0.8125rem;
+
+        &.o_omr_pill_icon {
+            width: 1.85rem;
+        }
+    }
+
+    .o_omr_viewbar {
+        font-size: 0.8125rem;
+    }
+
+    // ------------------------------------------------------------------ table
+    .o_omr_table {
+        thead th {
+            font-size: 0.6875rem;
+        }
+
+        // figures keep their order in right-to-left pages: "1,250.00 SR", "(1,250.00)"
+        td.o_omr_num,
+        th.text-end {
+            /*rtl:ignore*/
+            direction: ltr;
+            unicode-bidi: isolate;
+        }
+
+        // "500100 Sales" or "500100 المبيعات": the code leads in either direction
+        .o_omr_name {
+            unicode-bidi: plaintext;
+        }
+
+        td.rux-neg-red {
+            color: var(--danger);
+        }
+    }
+
+    // ------------------------------------------------------------------ tablet
+    @include media-breakpoint-down(lg) {
+        .o_omr_table {
+            .o_omr_name_col,
+            .o_omr_name_cell {
+                min-width: 13rem;
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ phone
+    // the name column shrinks and wraps so the amounts stay on screen
+    @include media-breakpoint-down(md) {
+        .o_omr_content {
+            padding: 0.25rem 0.5rem 0.75rem;
+        }
+
+        .o_omr_toolbar {
+            padding-top: 0.35rem;
+        }
+
+        .o_omr_table {
+            --omr-row-height: 2.1rem;
+            font-size: 0.8125rem;
+
+            th,
+            td {
+                padding: 0.35rem 0.45rem;
+            }
+
+            // rows grow with a name on two lines instead of cutting it
+            tbody td {
+                height: auto;
+                min-height: var(--omr-row-height);
+            }
+
+            .o_omr_name_col,
+            .o_omr_name_cell {
+                min-width: 0;
+                width: 46vw;
+                max-width: 46vw;
+            }
+
+            .o_omr_name,
+            .o_omr_name_inner {
+                white-space: normal;
+                overflow-wrap: anywhere;
+                line-height: 1.2;
+            }
+        }
+    }
+}

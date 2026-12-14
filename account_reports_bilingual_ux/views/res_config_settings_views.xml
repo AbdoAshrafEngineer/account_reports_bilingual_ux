@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.rux</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='account']" position="inside">
+                <block title="Accounting Reports Layout" name="rux_report_layout">
+                    <setting string="Bilingual Reports" help="English and Arabic letterhead, titles, headers and descriptions">
+                        <field name="rux_bilingual"/>
+                        <div class="content-group mt-2" invisible="not rux_bilingual">
+                            <div class="row">
+                                <label for="rux_arabic_name" class="col-lg-4 o_light_label"/>
+                                <field name="rux_arabic_name" class="col-lg-8" placeholder="شركة النور للتجارة"/>
+                            </div>
+                            <div class="row">
+                                <label for="rux_arabic_address" class="col-lg-4 o_light_label"/>
+                                <field name="rux_arabic_address" class="col-lg-8" placeholder="طريق الملك فهد، الرياض"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting string="Commercial Registration" help="Printed with the VAT number on the letterhead and the footer">
+                        <field name="rux_cr_number" placeholder="1010123456"/>
+                    </setting>
+                    <setting string="Negative Amounts" help="How the reports show a negative amount">
+                        <field name="rux_negative_style" widget="radio"/>
+                    </setting>
+                    <setting string="Hijri Dates" help="Show the Umm al-Qura date beside the Gregorian date (display only)">
+                        <field name="rux_hijri"/>
+                    </setting>
+                    <setting string="IFRS Statement Titles" help="Statement of Financial Position, Statement of Profit or Loss, Statement of Cash Flows">
+                        <field name="rux_ifrs_labels"/>
+                    </setting>
+                    <setting string="Signature Block" help="Prepared by, Reviewed by and Approved by under the statements">
+                        <field name="rux_signatures"/>
+                        <div class="content-group mt-2" invisible="not rux_signatures">
+                            <div class="row">
+                                <label for="rux_prepared_by" class="col-lg-4 o_light_label"/>
+                                <field name="rux_prepared_by" class="col-lg-8"/>
+                            </div>
+                            <div class="row">
+                                <label for="rux_reviewed_by" class="col-lg-4 o_light_label"/>
+                                <field name="rux_reviewed_by" class="col-lg-8"/>
+                            </div>
+                            <div class="row">
+                                <label for="rux_approved_by" class="col-lg-4 o_light_label"/>
+                                <field name="rux_approved_by" class="col-lg-8"/>
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

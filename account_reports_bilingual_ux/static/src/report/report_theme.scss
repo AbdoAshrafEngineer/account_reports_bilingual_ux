@@ -1,0 +1,316 @@
+// Bilingual theme of the Odoo Mates accounting reports (PDF).
+// Structure only: the company colours come from the `colors` QWeb template, and no css
+// variables or flexbox are used, so that wkhtmltopdf renders it like Paper Muncher.
+
+@font-face {
+    font-family: 'Tajawal';
+    font-weight: 400;
+    src: url('/account_reports_bilingual_ux/static/fonts/Tajawal-Regular.ttf') format('truetype');
+}
+@font-face {
+    font-family: 'Tajawal';
+    font-weight: 500;
+    src: url('/account_reports_bilingual_ux/static/fonts/Tajawal-Medium.ttf') format('truetype');
+}
+@font-face {
+    font-family: 'Tajawal';
+    font-weight: 600;
+    src: url('/account_reports_bilingual_ux/static/fonts/Tajawal-Bold.ttf') format('truetype');
+}
+@font-face {
+    font-family: 'Tajawal';
+    font-weight: 700;
+    src: url('/account_reports_bilingual_ux/static/fonts/Tajawal-Bold.ttf') format('truetype');
+}
+
+$rux-ink: #1f2933;
+$rux-muted: #6b7480;
+$rux-line: #e6e8eb;
+$rux-band: #f6f7f8;
+
+.rux-article,
+.rux-footer {
+    font-family: 'Tajawal', 'Lato', 'Noto Sans Arabic', Arial, sans-serif;
+    color: $rux-ink;
+}
+
+// ------------------------------------------------------------------ letterhead
+.rux-letterhead {
+    margin-bottom: 14px;
+
+    .rux-co-name {
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 1.25;
+    }
+    .rux-co-lines,
+    .rux-co-ids {
+        font-size: 10px;
+        line-height: 1.45;
+        color: $rux-muted;
+    }
+    .rux-co-ids {
+        margin-top: 2px;
+        color: $rux-ink;
+    }
+    table.rux-lh-table,
+    table.rux-hijri {
+        width: 100%;
+        border-collapse: collapse;
+
+        td {
+            padding: 0;
+            border: 0;
+            vertical-align: middle;
+        }
+    }
+    td.rux-lh-en {
+        width: 42%;
+        text-align: left;
+    }
+    td.rux-lh-logo {
+        width: 16%;
+        text-align: center;
+    }
+    td.rux-lh-ar {
+        width: 42%;
+        text-align: right;
+
+        > div {
+            direction: rtl;
+            text-align: right;
+        }
+    }
+    table.rux-hijri td.rux-lh-en {
+        width: 50%;
+    }
+    .rux-logo {
+        max-height: 64px;
+        max-width: 100%;
+    }
+    .rux-rule {
+        margin-top: 10px;
+        height: 4px;
+        position: relative;
+
+        &:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 2px;
+        }
+    }
+    table.rux-hijri {
+        font-size: 9.5px;
+        color: $rux-muted;
+        margin-top: 4px;
+    }
+}
+
+// ------------------------------------------------------------------ report body
+.rux-article .rux-report.o_om_report {
+    font-size: 11px;
+
+    // the title, English on the left and Arabic on the right
+    h2.rux-title {
+        font-size: 17px;
+        font-weight: 700;
+        margin: 4px 0 10px 0;
+        padding-bottom: 6px;
+        overflow: hidden;
+
+        .rux-en {
+            float: left;
+        }
+        .rux-ar {
+            float: right;
+        }
+    }
+    h3.rux-bi,
+    h4.rux-bi {
+        overflow: hidden;
+
+        .rux-en {
+            float: left;
+        }
+        .rux-ar {
+            float: right;
+        }
+    }
+
+    // period / target moves / journals
+    #informations,
+    .o_om_info {
+        font-size: 10.5px;
+        margin: 6px 0 12px 0;
+
+        strong {
+            font-size: 8.5px;
+        }
+    }
+    .rux-sep {
+        margin: 0 4px;
+        color: #b0b6bd;
+    }
+
+    // ---- tables: tight rows, horizontal rules, banded sections
+    table {
+        font-size: 10.5px;
+        margin-bottom: 10px;
+
+        th,
+        td {
+            padding: 3px 6px !important;
+            border-bottom: 1px solid $rux-line !important;
+            vertical-align: middle;
+        }
+        thead th {
+            font-size: 8.5px;
+            background-color: $rux-band;
+            vertical-align: bottom;
+            line-height: 1.25;
+        }
+        tbody tr:nth-child(even) td {
+            background-color: #fcfcfd;
+        }
+        tbody tr.o_om_total td {
+            background-color: $rux-band !important;
+            font-weight: 700;
+        }
+        tbody tr.rux-net td {
+            font-size: 11.5px;
+            font-weight: 700;
+            background-color: $rux-band !important;
+        }
+    }
+
+    // two-line bilingual headers
+    th.rux-bi {
+        .rux-en,
+        .rux-ar {
+            display: block;
+        }
+        .rux-ar {
+            font-size: 9px;
+            font-weight: 600;
+            margin-top: 1px;
+        }
+    }
+    th.rux-bi.text-end .rux-ar,
+    th.rux-bi.rux-num .rux-ar {
+        text-align: right;
+    }
+
+    // the code and the Arabic description columns
+    .rux-code {
+        width: 1%;
+        white-space: nowrap;
+        color: $rux-muted;
+        font-variant-numeric: tabular-nums;
+    }
+    th.rux-code {
+        color: inherit;
+    }
+    .rux-ar-col {
+        text-align: right !important;
+        direction: rtl;
+        white-space: nowrap;
+    }
+
+    // indentation of the lines, mirrored in the Arabic column
+    @for $i from 1 through 6 {
+        td.rux-lvl-#{$i} {
+            padding-left: #{6 + $i * 10}px !important;
+        }
+        td.rux-ar-col.rux-lvl-#{$i} {
+            padding-left: 6px !important;
+            padding-right: #{6 + $i * 10}px !important;
+        }
+    }
+
+    // ---- figures: tabular digits, never reordered by the Arabic text around them
+    td.rux-num,
+    th.rux-num,
+    .rux-pct {
+        white-space: nowrap;
+        /*rtl:ignore*/
+        direction: ltr;
+        unicode-bidi: embed;
+        font-variant-numeric: tabular-nums;
+    }
+    td.rux-neg-red {
+        color: #b42318;
+    }
+
+    // ---- Arabic text: no letter-spacing, no capitals (they break the joining of the letters)
+    .rux-ar,
+    [lang='ar'],
+    [dir='rtl'] {
+        letter-spacing: 0 !important;
+        text-transform: none !important;
+        font-family: 'Tajawal', 'Noto Sans Arabic', Arial, sans-serif;
+    }
+}
+
+// a report printed in Arabic without the bilingual layout
+.rux-article .rux-report.rux-rtl {
+    th,
+    td,
+    strong,
+    h2,
+    h3,
+    h4 {
+        letter-spacing: 0 !important;
+        text-transform: none !important;
+    }
+}
+
+// ------------------------------------------------------------------ signatures
+.rux-signatures {
+    margin-top: 34px;
+    font-size: 10px;
+    page-break-inside: avoid;
+
+    .rux-sig-label {
+        font-weight: 600;
+    }
+    .rux-sig-line {
+        height: 34px;
+    }
+    .rux-sig-name {
+        min-height: 14px;
+        margin-top: 3px;
+        font-weight: 600;
+    }
+    .rux-sig-date {
+        margin-top: 8px;
+        font-size: 9px;
+    }
+}
+
+// ------------------------------------------------------------------ footer
+.rux-footer {
+    font-size: 8.5px;
+    color: $rux-muted;
+    padding-top: 4px;
+
+    .fw-semibold {
+        color: $rux-ink;
+    }
+    .rux-footer-filters {
+        font-size: 8px;
+    }
+}
+
+// ------------------------------------------------------------------ annual report
+.rux-article .rux-report.o_annual {
+    .rux-cover-ar {
+        font-size: 18px;
+        font-weight: 700;
+        margin-top: 2px;
+    }
+    .o_annual_kpi_label.rux-bi .rux-ar {
+        font-size: 9px;
+    }
+}

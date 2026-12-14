@@ -1,0 +1,85 @@
+# Arabic translation of account_reports_bilingual_ux
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+#. module: account_reports_bilingual_ux
+#: model:ir.model.fields,field_description:account_reports_bilingual_ux.field_res_company__rux_bilingual
+#: model:ir.model.fields,field_description:account_reports_bilingual_ux.field_res_config_settings__rux_bilingual
+msgid "Bilingual Reports"
+msgstr "تقارير ثنائية اللغة"
+
+#. module: account_reports_bilingual_ux
+#: model:ir.model.fields,field_description:account_reports_bilingual_ux.field_res_company__rux_arabic_name
+#: model:ir.model.fields,field_description:account_reports_bilingual_ux.field_res_config_settings__rux_arabic_name
+msgid "Company Name in Arabic"
+msgstr "اسم الشركة بالعربية"
+
+#. module: account_reports_bilingual_ux
+#: model:ir.model.fields,field_description:account_reports_bilingual_ux.field_res_company__rux_arabic_address
+#: model:ir.model.fields,field_description:account_reports_bilingual_ux.field_res_config_settings__rux_arabic_address
+msgid "Address in Arabic"
+msgstr "العنوان بالعربية"
+
+#. module: account_reports_bilingual_ux
+#: model:ir.model.fields,field_description:account_reports_bilingual_ux.field_res_company__rux_cr_number
+#: model:ir.model.fields,field_description:account_reports_bilingual_ux.field_res_config_settings__rux_cr_number
+msgid "Commercial Registration (CR)"
+msgstr "السجل التجاري"
+
+#. module: account_reports_bilingual_ux
+#: model:ir.model.fields,field_description:account_reports_bilingual_ux.field_res_company__rux_negative_style
+#: model:ir.model.fields,field_description:account_reports_bilingual_ux.field_res_config_settings__rux_negative_style
+msgid "Negative Amounts"
+msgstr "المبالغ السالبة"
+
+#. module: account_reports_bilingual_ux
+#: model:ir.model.fields,field_description:account_reports_bilingual_ux.field_res_company__rux_hijri
+#: model:ir.model.fields,field_description:account_reports_bilingual_ux.field_res_config_settings__rux_hijri
+msgid "Show Hijri Dates"
+msgstr "إظهار التاريخ الهجري"
+
+#. module: account_reports_bilingual_ux
+#: model:ir.model.fields,field_description:account_reports_bilingual_ux.field_res_company__rux_ifrs_labels
+#: model:ir.model.fields,field_description:account_reports_bilingual_ux.field_res_config_settings__rux_ifrs_labels
+msgid "IFRS Statement Titles"
+msgstr "عناوين القوائم وفق المعايير الدولية"
+
+#. module: account_reports_bilingual_ux
+#: model:ir.model.fields,field_description:account_reports_bilingual_ux.field_res_company__rux_signatures
+#: model:ir.model.fields,field_description:account_reports_bilingual_ux.field_res_config_settings__rux_signatures
+msgid "Signature Block"
+msgstr "خانة التوقيعات"
+
+#. module: account_reports_bilingual_ux
+#: model:ir.model.fields,field_description:account_reports_bilingual_ux.field_res_company__rux_prepared_by
+#: model:ir.model.fields,field_description:account_reports_bilingual_ux.field_res_config_settings__rux_prepared_by
+msgid "Prepared By"
+msgstr "أعدّه"
+
+#. module: account_reports_bilingual_ux
+#: model:ir.model.fields,field_description:account_reports_bilingual_ux.field_res_company__rux_reviewed_by
+#: model:ir.model.fields,field_description:account_reports_bilingual_ux.field_res_config_settings__rux_reviewed_by
+msgid "Reviewed By"
+msgstr "راجعه"
+
+#. module: account_reports_bilingual_ux
+#: model:ir.model.fields,field_description:account_reports_bilingual_ux.field_res_company__rux_approved_by
+#: model:ir.model.fields,field_description:account_reports_bilingual_ux.field_res_config_settings__rux_approved_by
+msgid "Approved By"
+msgstr "اعتمده"
+
+#. module: account_reports_bilingual_ux
+#: model:ir.model.fields,field_description:account_reports_bilingual_ux.field_account_common_report__rux_hide_zero_lines
+msgid "Hide Zero Lines"
+msgstr "إخفاء الأسطر الصفرية"
+
+#. module: account_reports_bilingual_ux
+#: model_terms:ir.ui.view,arch_db:account_reports_bilingual_ux.res_config_settings_view_form
+msgid "Accounting Reports Layout"
+msgstr "تنسيق التقارير المحاسبية"

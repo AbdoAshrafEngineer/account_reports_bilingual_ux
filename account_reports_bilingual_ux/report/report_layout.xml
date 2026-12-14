@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The page of every Odoo Mates accounting report: bilingual letterhead on the first page,
+         the report, the signature block and a footer on every page. Bootstrap 5 grid and utilities,
+         themed by report_theme.scss with the company colours. -->
+    <template id="layout">
+        <t t-if="not o" t-set="o" t-value="doc"/>
+        <t t-set="company" t-value="rux_company or res_company"/>
+        <t t-set="bilingual" t-value="company.rux_bilingual"/>
+        <!-- printed in Arabic without the bilingual layout: everything in Arabic, right to left -->
+        <t t-set="ar_mode" t-value="not bilingual and rux_rtl"/>
+        <t t-set="rux_primary" t-value="company.primary_color or '#0E5C63'"/>
+        <t t-set="rux_secondary" t-value="company.secondary_color or '#C9A227'"/>
+        <t t-set="rux_style" t-value="''"/>
+        <t t-set="date_from" t-value="rux_form.get('date_from')"/>
+        <t t-set="date_to" t-value="rux_form.get('date_to')"/>
+
+        <div class="header rux-header"/>
+
+        <div class="article rux-article" t-att-style="rux_style"
+             t-att-data-oe-model="o and o._name" t-att-data-oe-id="o and o.id"
+             t-att-data-oe-lang="o and o.env.context.get('lang')">
+            <t t-call="account_reports_bilingual_ux.colors"/>
+            <t t-if="not rux_no_letterhead" t-call="account_reports_bilingual_ux.letterhead"/>
+            <t t-out="0"/>
+            <t t-if="rux_signature_block and company.rux_signatures"
+               t-call="account_reports_bilingual_ux.signatures"/>
+        </div>
+
+        <div class="footer rux-footer">
+            <t t-call="account_reports_bilingual_ux.colors"/>
+            <div class="row g-0 small">
+                <div class="col-4 text-start">
+                    <div>
+                        <span t-out="'طُبع بواسطة' if ar_mode else 'Printed by'"/><t t-if="bilingual"> · <span dir="rtl" lang="ar">طُبع بواسطة</span></t>:
+                        <span class="fw-semibold" t-out="rux_printed_by"/>
+                    </div>
+                    <div>
+                        <span t-out="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y %H:%M')"/>
+                        <t t-if="company.rux_hijri"> · <span dir="rtl" lang="ar" t-out="rux_hijri(rux_today, 'ar')"/></t>
+                    </div>
+                </div>
+                <div class="col-5 text-center">
+                    <div class="rux-footer-ids">
+                        <t t-if="company.vat"><span t-out="'الرقم الضريبي' if ar_mode else 'VAT'"/><t t-if="bilingual"> · <span dir="rtl" lang="ar">الرقم الضريبي</span></t> <span class="fw-semibold" t-out="company.vat"/></t>
+                        <t t-if="company.vat and company.rux_cr_number"> &#160;|&#160; </t>
+                        <t t-if="company.rux_cr_number"><span t-out="'السجل التجاري' if ar_mode else 'CR'"/><t t-if="bilingual"> · <span dir="rtl" lang="ar">السجل التجاري</span></t> <span class="fw-semibold" t-out="company.rux_cr_number"/></t>
+                    </div>
+                    <div class="text-muted rux-footer-filters">
+                        <t t-if="date_from or date_to"><t t-out="rux_date(date_from) or '…'"/> → <t t-out="rux_date(date_to) or '…'"/></t>
+                        <t t-if="rux_form.get('target_move')"> · <t t-out="('القيود المرحّلة' if ar_mode else 'Posted entries') if rux_form['target_move'] == 'posted' else ('جميع القيود' if ar_mode else 'All entries')"/></t>
+                        <t t-if="rux_form.get('journal_ids')"> · <t t-out="len(rux_form['journal_ids'])"/> <t t-out="'دفتر يومية' if ar_mode else 'journals'"/></t>
+                        <t t-if="rux_form.get('rux_hide_zero_lines')"> · <t t-out="'دون الأسطر الصفرية' if ar_mode else 'zero lines hidden'"/></t>
+                    </div>
+                </div>
+                <div class="col-3 text-end text-nowrap">
+                    <span t-out="'صفحة' if ar_mode else 'Page'"/><t t-if="bilingual"> · <span dir="rtl" lang="ar">صفحة</span></t>
+                    <span class="page fw-semibold"/> / <span class="topage"/>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- The company colours (Settings > Document Layout). A style block rather than css variables,
+         which wkhtmltopdf does not support. -->
+    <template id="colors">
+        <style>
+            .rux-co-name, .rux-title .rux-en, .rux-title .rux-ar, .rux-report h3, .rux-report h4 { color: <t t-out="rux_primary"/>; }
+            .rux-rule { border-top: 3px solid <t t-out="rux_primary"/>; }
+            .rux-rule:after { border-top: 1px solid <t t-out="rux_secondary"/>; }
+            .rux-title { border-bottom: 2px solid <t t-out="rux_primary"/> !important; }
+            .rux-report table thead th { border-bottom: 2px solid <t t-out="rux_primary"/> !important; color: <t t-out="rux_primary"/> !important; }
+            .rux-report table tbody tr.o_om_total td { border-top: 1.5px solid <t t-out="rux_primary"/> !important; }
+            .rux-report table tbody tr.rux-net td { border-bottom: 3px double <t t-out="rux_primary"/> !important; }
+            .rux-footer { border-top: 1px solid <t t-out="rux_secondary"/>; }
+            .rux-sig-line { border-bottom: 1px solid <t t-out="rux_primary"/>; }
+        </style>
+    </template>
+
+    <!-- English on the left, the logo in the middle, Arabic on the right. A table: the one layout
+         wkhtmltopdf and Paper Muncher both render the same with mixed directions. -->
+    <template id="letterhead">
+        <div class="rux-letterhead">
+            <table class="rux-lh-table">
+                <tr>
+                    <td t-if="ar_mode" class="rux-lh-en">
+                        <div dir="rtl" lang="ar">
+                            <div class="rux-co-name" t-out="company.rux_arabic_name or company.name"/>
+                            <div class="rux-co-lines">
+                                <t t-out="company.rux_arabic_address or ', '.join(filter(None, [company.street, company.city]))"/>
+                                <t t-if="company.country_id"><br/><t t-out="company.country_id.with_context(lang='ar_001').name"/></t>
+                            </div>
+                            <div class="rux-co-ids">
+                                <t t-if="company.vat"><span>الرقم الضريبي</span> <span class="fw-semibold" dir="ltr" t-out="company.vat"/></t>
+                                <t t-if="company.rux_cr_number"><br/><span>السجل التجاري</span> <span class="fw-semibold" dir="ltr" t-out="company.rux_cr_number"/></t>
+                            </div>
+                        </div>
+                    </td>
+                    <td t-else="" class="rux-lh-en">
+                        <div class="rux-co-name" t-out="company.name"/>
+                        <div class="rux-co-lines">
+                            <t t-out="', '.join(filter(None, [company.street, company.street2, company.city, company.zip]))"/>
+                            <t t-if="company.country_id"><br/><t t-out="company.country_id.with_context(lang='en_US').name"/></t>
+                        </div>
+                        <div class="rux-co-ids">
+                            <t t-if="company.vat">VAT No. <span class="fw-semibold" t-out="company.vat"/></t>
+                            <t t-if="company.rux_cr_number"><br/>CR No. <span class="fw-semibold" t-out="company.rux_cr_number"/></t>
+                        </div>
+                    </td>
+                    <td class="rux-lh-logo">
+                        <img t-if="company.logo" class="rux-logo" t-att-src="image_data_uri(company.logo)" alt="Logo"/>
+                    </td>
+                    <td class="rux-lh-ar">
+                        <div t-if="bilingual" dir="rtl" lang="ar">
+                            <div class="rux-co-name" t-out="company.rux_arabic_name or company.name"/>
+                            <div class="rux-co-lines">
+                                <t t-out="company.rux_arabic_address or ', '.join(filter(None, [company.street, company.city]))"/>
+                                <t t-if="company.country_id"><br/><t t-out="company.country_id.with_context(lang='ar_001').name"/></t>
+                            </div>
+                            <div class="rux-co-ids">
+                                <t t-if="company.vat"><span>الرقم الضريبي</span> <span class="fw-semibold" dir="ltr" t-out="company.vat"/></t>
+                                <t t-if="company.rux_cr_number"><br/><span>السجل التجاري</span> <span class="fw-semibold" dir="ltr" t-out="company.rux_cr_number"/></t>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+            <div class="rux-rule"/>
+            <table t-if="company.rux_hijri and (date_from or date_to)" class="rux-hijri">
+                <tr>
+                    <td class="rux-lh-en">
+                        <div t-if="ar_mode" dir="rtl" lang="ar">
+                            <t t-if="date_from">من <bdi t-out="rux_hijri(date_from, 'ar')"/> </t><t t-if="date_to">إلى <bdi t-out="rux_hijri(date_to, 'ar')"/></t>
+                        </div>
+                        <t t-else=""><t t-if="date_from"><t t-out="rux_hijri(date_from, 'en')"/> – </t><t t-out="rux_hijri(date_to, 'en') if date_to else ''"/></t>
+                    </td>
+                    <td class="rux-lh-ar">
+                        <div t-if="bilingual" dir="rtl" lang="ar">
+                            <t t-if="date_from">من <bdi t-out="rux_hijri(date_from, 'ar')"/> </t><t t-if="date_to">إلى <bdi t-out="rux_hijri(date_to, 'ar')"/></t>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </template>
+
+    <!-- Prepared / Reviewed / Approved -->
+    <template id="signatures">
+        <div class="rux-signatures row">
+            <t t-foreach="[('Prepared by', 'أعدّه', company.rux_prepared_by), ('Reviewed by', 'راجعه', company.rux_reviewed_by), ('Approved by', 'اعتمده', company.rux_approved_by)]" t-as="sig">
+                <div class="col-4">
+                    <div class="rux-sig-label row g-0">
+                        <span class="col-6 text-start" t-out="sig[1] if ar_mode else sig[0]"/>
+                        <span t-if="bilingual" class="col-6 text-end" dir="rtl" lang="ar" t-out="sig[1]"/>
+                    </div>
+                    <div class="rux-sig-line"/>
+                    <div class="rux-sig-name" t-out="sig[2] or ''"/>
+                    <div class="rux-sig-date row g-0 text-muted">
+                        <span class="col-6 text-start" t-out="'التاريخ' if ar_mode else 'Date'"/><span t-if="bilingual" class="col-6 text-end" dir="rtl" lang="ar">التاريخ</span>
+                    </div>
+                </div>
+            </t>
+        </div>
+    </template>
+
+</odoo>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Hide Zero Lines in the options of every Odoo Mates report -->
+    <record id="account_common_report_view" model="ir.ui.view">
+        <field name="name">account.common.report.rux</field>
+        <field name="model">account.common.report</field>
+        <field name="inherit_id" ref="accounting_pdf_reports.account_common_report_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='options']" position="inside">
+                <field name="rux_hide_zero_lines"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
