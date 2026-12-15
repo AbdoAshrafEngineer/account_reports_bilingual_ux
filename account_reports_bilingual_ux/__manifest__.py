@@ -1,6 +1,6 @@
 {
     'name': 'Bilingual Enterprise-Style Reports for Odoo Mates Accounting',
-    'version': '20.0.1.0.1',
+    'version': '20.0.1.0.2',
     'summary': 'Arabic/English letterhead, IFRS titles, parentheses negatives, Hijri dates, signatures, '
                'RTL fixes, compact filter bar and styled Excel for the Odoo Mates accounting reports',
     'description': """
